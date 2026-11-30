@@ -1,5 +1,15 @@
 # Smart Cache - Storage Libraries - Change Log
 
+# 0.17.0
+
+- Hibernate improvements:
+    - Added pagination support to the helper methods in `AbstactHibernateStorage` allowing derived storage to easily
+      iterate/page over results from entity selection/named queries
+- RDF improvements:
+    - `DatasetGraphFilteredUnionView` now applies configured visible graphs to all code paths removing the need for
+      additional filtering as previously some code paths could return data from other graphs in the wrapped
+      `DatasetGraph`
+
 # 0.16.1
 - Dependency update: SC Core v1.21.1 (Jena v6.3.0)
 
