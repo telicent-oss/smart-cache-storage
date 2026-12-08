@@ -34,7 +34,6 @@ import java.util.function.Predicate;
 
 public class TestDatasetGraphFilteredUnionView {
 
-
     static {
         JenaSystem.init();
     }
@@ -63,8 +62,24 @@ public class TestDatasetGraphFilteredUnionView {
         return List.of(NG1, NG2, NG3);
     }
 
+    /**
+     * A quad filter that hides all data that is explicitly marked as being from the Union Graph, used to verify that
+     * views correctly expose the real underlying graph information.  This ensures that our quad based security
+     * filtering applied at higher application levels can work correctly.
+     *
+     * @return Quad filter
+     */
     private static Predicate<Quad> notUnionGraph() {
         return q -> !Quad.isUnionGraph(q.getGraph());
+    }
+
+    /**
+     * A quad filter that hides all data from users, used to verify that nothing bypasses the security filtering.
+     *
+     * @return Quad filter
+     */
+    private static Predicate<Quad> hideAllData() {
+        return q -> false;
     }
 
     /**
@@ -77,7 +92,8 @@ public class TestDatasetGraphFilteredUnionView {
      * @return {@code findNG()} expected count
      */
     private static int findNGExpected(Node g, Node s, Node p, Node o, DatasetGraph dsg, int expected) {
-        return Math.max(0, (g == Node.ANY || g == null) && dsg.contains(Quad.defaultGraphIRI, s, p, o) ? expected - 1 : expected);
+        return Math.max(0, (g == Node.ANY || g == null) && dsg.contains(Quad.defaultGraphIRI, s, p, o) ? expected - 1 :
+                           expected);
     }
 
     /**
@@ -217,6 +233,17 @@ public class TestDatasetGraphFilteredUnionView {
     }
 
     @Test
+    public void givenDataset_whenFilteringWithUnionViewAndNoVisibleGraphs_thenFindAllReturnsOnlyDefaultGraphData() {
+        // Given
+        DatasetGraph dsg = create();
+        DatasetGraphFilteredView unionView = new DatasetGraphFilteredUnionView(dsg, notUnionGraph(), Collections.emptyList());
+
+        // When and Then
+        Assert.assertEquals(IteratorUtils.size(unionView.find()), 1);
+        Assert.assertEquals(unionView.stream().count(), 1);
+    }
+
+    @Test
     public void givenDataset_whenObtainingGraphUsingFilteredUnionView_thenOnlyVisibleGraphsReturned_andSpecialGraphsHandledCorrectly() {
         // Given
         DatasetGraph dsg = create();
@@ -235,6 +262,24 @@ public class TestDatasetGraphFilteredUnionView {
         Assert.assertNotNull(unionView.getGraph(Quad.defaultGraphIRI));
         Assert.assertNull(unionView.getGraph(Node.ANY));
         Assert.assertNull(unionView.getGraph(null));
+    }
+
+    @Test(dataProvider = "quadQueries")
+    public void givenDataset_whenFilteringWithQuadFilterThatHidesAllData_thenAllFindMethodsReturnNothing(Node g, Node s, Node p, Node o, int expected) {
+        // Given
+        DatasetGraph dsg = create();
+        DatasetGraphFilteredView unionView = new DatasetGraphFilteredUnionView(dsg, hideAllData(), namedGraphs());
+        Quad quad = asQuad(g, s, p, o);
+
+        // When and Then
+        Assert.assertEquals(IteratorUtils.size(unionView.find(g, s, p, o)), 0);
+        Assert.assertEquals(IteratorUtils.size(unionView.findNG(g, s, p, o)), 0);
+        Assert.assertEquals(IteratorUtils.size(unionView.find(quad)), 0);
+        Assert.assertEquals(IteratorUtils.size(unionView.find()), 0);
+        Assert.assertEquals(unionView.stream(g, s, p, o).count(), 0);
+        Assert.assertEquals(unionView.stream().count(), 0);
+        Assert.assertFalse(unionView.contains(g, s, p, o));
+        Assert.assertFalse(unionView.contains(quad));
     }
 
     /*
@@ -336,6 +381,28 @@ public class TestDatasetGraphFilteredUnionView {
             Assert.assertFalse(view.contains(g, s, p, o));
             Assert.assertFalse(view.contains(asQuad(g, s, p, o)));
         }
+    }
+
+    @Test
+    public void givenDataset_whenFilteringWithViewWithNoVisibleGraphs_thenFindAllReturnsEverything() {
+        // Given
+        DatasetGraph dsg = create();
+        DatasetGraphFilteredView view = new DatasetGraphFilteredView(dsg, notUnionGraph(), Collections.emptyList());
+
+        // When and Then
+        Assert.assertEquals(IteratorUtils.size(view.find()), 5);
+        Assert.assertEquals(view.stream().count(), 5);
+    }
+
+    @Test
+    public void givenDataset_whenFilteringWithViewWithNoVisibleGraphsAndFilterThatHidesAllData_thenFindAllReturnsNothing() {
+        // Given
+        DatasetGraph dsg = create();
+        DatasetGraphFilteredView view = new DatasetGraphFilteredView(dsg, hideAllData(), Collections.emptyList());
+
+        // When and Then
+        Assert.assertEquals(IteratorUtils.size(view.find()), 0);
+        Assert.assertEquals(view.stream().count(), 0);
     }
 
     @Test

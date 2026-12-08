@@ -94,11 +94,20 @@ public class DatasetGraphFilteredUnionView extends DatasetGraphFilteredView {
         return t -> Quad.create(Quad.unionGraph, t);
     }
 
+    /**
+     * Safely converts a possibly {@code null} quad into a possibly {@code null} triple
+     * @param quad Quad
+     * @return Triple
+     */
+    private static Triple asTriple(Quad quad) {
+        return quad != null ? quad.asTriple() : null;
+    }
+
     @Override
     public Iterator<Quad> find(Quad quad) {
         Node g = quad != null ? quad.getGraph() : null;
         if (Quad.isUnionGraph(g)) {
-            return getUnionGraph().find(quad.asTriple()).mapWith(asUnionGraphQuad());
+            return getUnionGraph().find(asTriple(quad)).mapWith(asUnionGraphQuad());
         } else if (Quad.isDefaultGraph(g)) {
             // Default graph always visible
             return super.find(quad);
@@ -143,7 +152,7 @@ public class DatasetGraphFilteredUnionView extends DatasetGraphFilteredView {
     public boolean contains(Quad quad) {
         Node g = quad != null ? quad.getGraph() : null;
         if (Quad.isUnionGraph(g)) {
-            return getUnionGraph().contains(quad.asTriple());
+            return getUnionGraph().contains(asTriple(quad));
         } else if (Quad.isDefaultGraph(g)) {
             // Default graph always visible
             return super.contains(quad);
@@ -202,6 +211,19 @@ public class DatasetGraphFilteredUnionView extends DatasetGraphFilteredView {
             return Stream.empty();
         }
         return super.stream(g, s, p, o);
+    }
+
+    @Override
+    public Iterator<Quad> find() {
+        // Redirect the find everything call through our overload which handles ensuring only visible graphs are queried
+        return this.find(Node.ANY, Node.ANY, Node.ANY, Node.ANY);
+    }
+
+    @Override
+    public Stream<Quad> stream() {
+        // Redirect the stream everything call through our overload which handles ensuring only visible graphs are
+        // queried
+        return this.stream(Node.ANY, Node.ANY, Node.ANY, Node.ANY);
     }
 
     @Override
