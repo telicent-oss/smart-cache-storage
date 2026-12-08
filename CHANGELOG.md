@@ -9,6 +9,11 @@
     - `DatasetGraphFilteredUnionView` now applies configured visible graphs to all code paths removing the need for
       additional filtering as previously some code paths could return data from other graphs in the wrapped
       `DatasetGraph`
+- Build improvements:
+    - MongoDB upgraded to 5.16.0
+    - MongoJack upgraded to 6.0.1
+    - Postgres upgraded to 42.7.15
+    - RocksDB upgraded to 11.14.0
 
 # 0.16.1
 - Dependency update: SC Core v1.21.1 (Jena v6.3.0)
