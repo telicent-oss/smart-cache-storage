@@ -55,9 +55,7 @@ import org.apache.jena.tdb2.sys.TDBInternal;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
@@ -136,12 +134,23 @@ public class ScanFilterQueryEngine extends QueryEngineTDB {
         List<Predicate<Quad>> filters = new ArrayList<>();
         boolean sawView = false;
         DatasetGraph current = dsg;
+        Set<Node> visibleGraphs = null;
         while (current instanceof ScanFilterableView view) {
             sawView = true;
             if (view.getQuadFilter() != null) {
                 filters.add(view.getQuadFilter());
             }
+            if (visibleGraphs == null) {
+                visibleGraphs = new HashSet<>(view.getVisibleGraphs());
+            } else {
+                visibleGraphs.retainAll(view.getVisibleGraphs());
+            }
             current = view.getWrapped();
+        }
+        if (visibleGraphs != null) {
+            // If there is a set of visible graphs inject that as the first filter so we avoid any more costly filters
+            Set<Node> finalVisibleGraphs = visibleGraphs;
+            filters.addFirst(quad -> finalVisibleGraphs.contains(quad.getGraph()));
         }
         // Not an ABAC request dataset, or another kind of filtered view somewhere in the stack: don't take over
         if (!sawView || current instanceof DatasetGraphFilteredView || !TDBInternal.isTDB2(current)) {

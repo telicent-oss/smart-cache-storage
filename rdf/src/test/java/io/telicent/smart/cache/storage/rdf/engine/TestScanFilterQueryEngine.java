@@ -23,6 +23,7 @@ import io.telicent.smart.cache.storage.rdf.DatasetGraphLabelled;
 import io.telicent.smart.cache.storage.rdf.LabelledDataset;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.Predicate;
+import org.apache.commons.lang3.Strings;
 import org.apache.jena.graph.Node;
 import org.apache.jena.graph.NodeFactory;
 import org.apache.jena.graph.Triple;
@@ -132,7 +133,7 @@ public class TestScanFilterQueryEngine {
             "SELECT (SUM(IF(EXISTS { GRAPH <" + NS + "g5> { <" + NS + "s0> <" + NS + "link>+ ?o } }, 1, 0)) AS ?n) {}",
             "SELECT (COUNT(?x) AS ?n) { VALUES ?x { 1 } } HAVING (SUM(IF(EXISTS { ?s <" + NS + "link>* ?o }, 1, 0)) > 0)",
             // CALL invokes an extension function dynamically, by IRI
-            "PREFIX lfn: <" + LeviathanConstants.LeviathanFunctionLibraryURI  + "> SELECT * { ?s ?p ?o FILTER(lfn:factorial(?o) > 10000) }",
+            "PREFIX lfn: <" + LeviathanConstants.LeviathanFunctionLibraryURI + "> SELECT * { ?s ?p ?o FILTER(lfn:factorial(?o) > 10000) }",
             "SELECT * { ?s ?p ?o FILTER(CALL(<http://example.org/fn>, ?o)) }",
             "SELECT * { BIND(CALL(STR(?s)) AS ?x) }");
 
@@ -211,6 +212,10 @@ public class TestScanFilterQueryEngine {
     }
 
     private DatasetGraph requestDataset(String user) {
+        return requestDataset(user, new AllNamedGraphs(this.dsgAuthz));
+    }
+
+    private DatasetGraph requestDataset(String user, Collection<Node> visibleGraphs) {
         List<Long> allowedLabelsForUser = this.allowedLabels.getOrDefault(user, Collections.emptyList());
         Predicate<Quad> quadFilter = q -> {
             byte[] label = this.dsgAuthz.labelForQuad(q);
@@ -228,7 +233,7 @@ public class TestScanFilterQueryEngine {
         DatasetGraph tdb2 = TDB2Factory.createDataset().asDatasetGraph();
         Txn.executeWrite(tdb2, () -> Txn.executeRead(this.dsgAuthz, () -> this.dsgAuthz.stream().forEach(tdb2::add)));
 
-        return new ScanFilterableView(tdb2, quadFilter, new AllNamedGraphs(this.dsgAuthz));
+        return new ScanFilterableView(tdb2, quadFilter, visibleGraphs);
     }
 
     /**
@@ -239,7 +244,7 @@ public class TestScanFilterQueryEngine {
     }
 
     /**
-     * As {@link #run(DatasetGraph, String)}, with extra execution context settings (may be null)
+     * As {@link #run(DatasetGraph, String)}, with extra execution context settings (maybe null)
      */
     private static String run(DatasetGraph dsg, String queryString, Context cxt) {
         Query query = QueryFactory.create(queryString);
@@ -326,13 +331,14 @@ public class TestScanFilterQueryEngine {
 
     @Test(dataProvider = "cases", description = "route={0} user={2} {3}")
     void givenSafeQuery_whenScanEngineNotRegistered_thenNotUsed(boolean route, String user,
-                                                                 String query) {
+                                                                String query) {
         // Given and When
         ScanFilterQueryEngine.unregister();
         DatasetGraph dsg = requestDataset(user);
 
         // Then
-        assertFalse(scanEngineChosen(dsg, query), "Scan engine not registered so should not be selected for query: " + query);
+        assertFalse(scanEngineChosen(dsg, query),
+                    "Scan engine not registered so should not be selected for query: " + query);
     }
 
     @Test
@@ -367,6 +373,47 @@ public class TestScanFilterQueryEngine {
         // The contractor sees g2 and g3 only, and not the default graph's employee-only data
         assertEquals(run(requestDataset("contractor"), "SELECT ?g { GRAPH ?g { } }"),
                      "2 rows [?g=" + NS + "g2, ?g=" + NS + "g3]");
+    }
+
+    @Test
+    public void givenNoVisibleGraphs_whenQueried_thenNothingReturned() {
+        // Given
+        UnionGraphQueryEngine.routingCheck = () -> true;
+        ScanFilterQueryEngine.enabledCheck = () -> true;
+
+        // When and Then
+        // Nothing from the default graph is seen because union graph mode is used BUT as we've made no graphs visible
+        // it is effectively empty
+        for (String user : USERS) {
+            assertEquals(run(requestDataset(user, Collections.emptyList()), "SELECT ?o WHERE { ?s ?p ?o }"), "0 rows []");
+        }
+    }
+
+    @Test
+    public void givenSomeVisibleGraphs_whenQueried_thenOnlyVisibleGraphDataReturned() {
+        // Given
+        UnionGraphQueryEngine.routingCheck = () -> true;
+        ScanFilterQueryEngine.enabledCheck = () -> true;
+        DatasetGraph dsg = requestDataset("employee", List.of(uri("g0")));
+
+        // When and Then
+        // Nothing from the default graph is seen because union graph mode is used BUT as we've made no graphs visible
+        // it is effectively empty
+        assertTrue(Strings.CI.startsWith(run(dsg, "SELECT DISTINCT ?s WHERE { ?s ?p ?o }"), "12 rows"));
+    }
+
+    @Test
+    public void givenSomeVisibleGraphsWhereSecurityFiltersContents_whenQueried_thenNothingReturned() {
+        // Given
+        UnionGraphQueryEngine.routingCheck = () -> true;
+        ScanFilterQueryEngine.enabledCheck = () -> true;
+
+        // When and Then
+        // Nothing from g5 is seen as even though it is a visible graph the security labels on it prevent any user
+        // from seeing it
+        for (String user : USERS) {
+            assertEquals(run(requestDataset(user, List.of(uri("g5"))), "SELECT ?o WHERE { ?s ?p ?o }"), "0 rows []");
+        }
     }
 
     /**
@@ -554,7 +601,7 @@ public class TestScanFilterQueryEngine {
         DatasetGraph dsg = new ScanFilterableView(DatasetGraphFactory.empty(), null, Collections.emptyList());
 
         // When and Then
-        ScanFilterQueryEngine.getFactory().create((Query)null, dsg, null, null);
+        ScanFilterQueryEngine.getFactory().create((Query) null, dsg, null, null);
     }
 
     @Test
@@ -607,7 +654,7 @@ public class TestScanFilterQueryEngine {
                 { "false", null, false },
                 { "true", null, true },
                 { null, "true", true },
-                { null, "false", false},
+                { null, "false", false },
                 // Both MUST be true to enable
                 { "false", "true", false },
                 { "true", "false", false },
@@ -616,7 +663,8 @@ public class TestScanFilterQueryEngine {
     }
 
     @Test(dataProvider = "configurations")
-    public void givenConfiguration_whenCheckingScanFilteringEnabled_thenAsExpected(String envValue, String sysPropValue, boolean enabled) throws
+    public void givenConfiguration_whenCheckingScanFilteringEnabled_thenAsExpected(String envValue, String sysPropValue,
+                                                                                   boolean enabled) throws
             Exception {
         // Given
         Properties origSysProps = System.getProperties();

@@ -34,7 +34,7 @@ import org.apache.jena.sparql.util.Context;
 import java.util.function.BooleanSupplier;
 
 /**
- * A query engine for {@link io.telicent.smart.cache.storage.rdf.DatasetGraphLabelled} datasets that routes default
+ * A query engine for {@link DatasetGraphFilteredView} datasets that routes default
  * graph queries to the union of all named graphs.
  * <p>
  * Activated by the {@value #ENV_ROUTE_TO_NAMED_GRAPHS} environment variable. When the variable is absent or
