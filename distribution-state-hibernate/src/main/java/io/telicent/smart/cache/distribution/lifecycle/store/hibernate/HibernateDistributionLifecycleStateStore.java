@@ -488,6 +488,12 @@ public class HibernateDistributionLifecycleStateStore extends AbstractHibernateS
             throw new IllegalArgumentException("Distribution ID cannot be null/blank");
         }
 
+        ensureNotClosed();
+        DistributionLifecycleState cached = this.recentLifecycleStates.getIfPresent(distributionId);
+        if (cached != null) {
+            return cached;
+        }
+
         try (TransactionContext context = this.begin()) {
             DistributionLifecycleState state =
                     fromCacheOrDbWithUpdate(context, distributionId, this.recentLifecycleStates,
