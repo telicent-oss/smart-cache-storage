@@ -1,5 +1,11 @@
 # Smart Cache - Storage Libraries - Change Log
 
+# 0.17.1 (as yet unreleased)
+
+- Distribution Lifecycle improvements:
+    - `HibernateDistributionLifecycleStateStore.getLifecycleState()` no longer opens a database session and transaction
+      when the distribution's state is already cached
+
 # 0.17.0
 
 - Hibernate improvements:
