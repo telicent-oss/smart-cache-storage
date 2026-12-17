@@ -1,5 +1,15 @@
 # Smart Cache - Storage Libraries - Change Log
 
+# 0.18.0
+
+- RDF improvements:
+    - Moved `DatasetGraphLabelled` out of SC-Core Data Security Plugin API and into this module
+        - Various method signatures were changed to avoid any code dependency on SC-Core
+    - More code from RDF-ABAC and SC-Graph generalised and relocated to this module:
+        - `AllNamedGraphs` helper utility relocated from RDF-ABAC
+        - `ScanFilterableView` and `ScanFilterQueryEngine` relocated from RDF-ABAC
+        - `UnionGraphQueryEngine` relocated from RDF-ABAC
+
 # 0.17.0
 
 - Hibernate improvements:

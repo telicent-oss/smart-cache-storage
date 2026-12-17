@@ -95,6 +95,7 @@
         <dependency.postgres>42.7.15</dependency.postgres>
         <dependency.rocksdb>11.14.0</dependency.rocksdb>
         <dependency.smart-caches>1.12.2</dependency.smart-caches>
+        <dependency.system-stubs>2.1.8</dependency.system-stubs>
     </properties>
 
     <dependencyManagement>

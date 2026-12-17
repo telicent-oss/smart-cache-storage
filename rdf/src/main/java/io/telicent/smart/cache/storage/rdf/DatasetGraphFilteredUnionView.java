@@ -66,6 +66,15 @@ public class DatasetGraphFilteredUnionView extends DatasetGraphFilteredView {
         this.visible = new HashSet<>(visibleGraphs);
     }
 
+    /**
+     * Gets the set of graphs considered visible
+     *
+     * @return Visible graphs
+     */
+    public Set<Node> getVisibleGraphs() {
+        return Collections.unmodifiableSet(this.visible);
+    }
+
     @Override
     public Iterator<Quad> find(Node g, Node s, Node p, Node o) {
         if (Quad.isUnionGraph(g)) {
@@ -96,6 +105,7 @@ public class DatasetGraphFilteredUnionView extends DatasetGraphFilteredView {
 
     /**
      * Safely converts a possibly {@code null} quad into a possibly {@code null} triple
+     *
      * @param quad Quad
      * @return Triple
      */
