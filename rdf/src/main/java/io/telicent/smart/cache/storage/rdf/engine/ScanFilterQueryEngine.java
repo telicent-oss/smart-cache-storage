@@ -149,7 +149,10 @@ public class ScanFilterQueryEngine extends QueryEngineTDB {
         }
         if (visibleGraphs != null) {
             // If there is a set of visible graphs inject that as the first filter so we avoid any more costly filters
+            // NB - Don't forget to add the Default Graph IRI to the filter list otherwise queries that should access
+            //      the real default graph can't
             Set<Node> finalVisibleGraphs = visibleGraphs;
+            finalVisibleGraphs.add(Quad.defaultGraphIRI);
             filters.addFirst(quad -> finalVisibleGraphs.contains(quad.getGraph()));
         }
         // Not an ABAC request dataset, or another kind of filtered view somewhere in the stack: don't take over
