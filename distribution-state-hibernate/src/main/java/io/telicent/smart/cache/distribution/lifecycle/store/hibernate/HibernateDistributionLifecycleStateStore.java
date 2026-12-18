@@ -47,6 +47,7 @@ import java.lang.reflect.Field;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -148,7 +149,7 @@ public class HibernateDistributionLifecycleStateStore extends AbstractHibernateS
                      .load();
     }
 
-    private final Map<Class<?>, Class<?>> naturalIdTypes = new HashMap<>();
+    private final Map<Class<?>, Class<?>> naturalIdTypes = new ConcurrentHashMap<>();
 
     /**
      * Checks whether a given ID value is the natural ID type, used by {@link #fromCacheOrDb(TransactionContext, UUID)}
