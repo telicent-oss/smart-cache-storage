@@ -10,7 +10,7 @@
     <parent>
         <groupId>io.telicent.smart-caches</groupId>
         <artifactId>parent</artifactId>
-        <version>1.12.2</version>
+        <version>1.12.3</version>
     </parent>
     <description>Libraries to simplify using common storage layers across Smart Caches</description>
 
@@ -80,13 +80,13 @@
 
         <!-- Dependency Versions -->
         <dependency.commons-codec>1.23.0</dependency.commons-codec>
-        <dependency.flyway>13.14.0</dependency.flyway>
+        <dependency.flyway>13.15.0</dependency.flyway>
         <dependency.h2>2.5.252</dependency.h2>
         <dependency.hibernate>7.4.18.Final</dependency.hibernate>
-        <dependency.hypersistence>3.16.0</dependency.hypersistence>
+        <dependency.hypersistence>3.16.1</dependency.hypersistence>
         <dependency.jakarta-persistence>3.2.0</dependency.jakarta-persistence>
         <dependency.jakarta-xml-bind>4.0.6</dependency.jakarta-xml-bind>
-        <dependency.jackson3>3.3.0</dependency.jackson3>
+        <dependency.jackson3>3.3.1</dependency.jackson3>
         <dependency.jetty>12.1.16</dependency.jetty>
         <dependency.jmh>1.37</dependency.jmh>
         <dependency.otel-semconv>1.45.0</dependency.otel-semconv>
@@ -94,7 +94,7 @@
         <dependency.mongojack>6.0.1</dependency.mongojack>
         <dependency.postgres>42.7.15</dependency.postgres>
         <dependency.rocksdb>11.14.0</dependency.rocksdb>
-        <dependency.smart-caches>1.12.2</dependency.smart-caches>
+        <dependency.smart-caches>1.12.3</dependency.smart-caches>
         <!--
         Set to true only in modules that are never consumed as a library (e.g. runnable benchmarks), see the
         no-logback-config-in-main enforcer execution below
