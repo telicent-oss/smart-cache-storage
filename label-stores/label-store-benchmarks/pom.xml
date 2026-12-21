@@ -14,6 +14,8 @@
         <license.header.path>${project.parent.parent.basedir}</license.header.path>
         <skipPublishing>true</skipPublishing>
         <sonar.skip>true</sonar.skip>
+        <!-- Runnable benchmark, never consumed as a library, so it may ship its own Logback configuration -->
+        <logback.config.allowed>true</logback.config.allowed>
     </properties>
 
     <dependencies>

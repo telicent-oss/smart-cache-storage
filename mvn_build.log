@@ -1,0 +1,1616 @@
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 13 modules
+[INFO] Installing Central Publishing features
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Telicent Smart Caches - Storage - Parent                           [pom]
+[INFO] Telicent Smart Caches - Storage - Common Utilities                 [jar]
+[INFO] Telicent Smart Caches - Storage - Hibernate Store                  [jar]
+[INFO] Telicent Smart Caches - Storage - MongoDB Store                    [jar]
+[INFO] Telicent Smart Caches - Storage - Label Stores - Parent            [pom]
+[INFO] Telicent Smart Caches - Storage - Label Stores - Hibernate         [jar]
+[INFO] Telicent Smart Caches - Storage - Label Stores - MongoDB           [jar]
+[INFO] Telicent Smart Caches - Storage - RocksDB Store                    [jar]
+[INFO] Telicent Smart Caches - Storage - Label Stores - RocksDB           [jar]
+[INFO] Telicent Smart Caches - Storage - Label Stores - Alternates        [jar]
+[INFO] Telicent Smart Caches - Storage - Label Stores - JMH Benchmarks    [jar]
+[INFO] Telicent Smart Caches - Storage - Distribution Lifecycle State Store - Hibernate [jar]
+[INFO] Telicent Smart Caches - Storage - RDF                              [jar]
+[INFO] 
+[INFO] --------------< io.telicent.smart-caches.storage:parent >---------------
+[INFO] Building Telicent Smart Caches - Storage - Parent 0.17.1-SNAPSHOT [1/13]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ parent ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ parent ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ parent ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ parent ---
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ parent ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ parent >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ parent ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ parent ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ parent ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ parent <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ parent ---
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ parent >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ parent ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ parent ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ parent ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ parent <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ parent ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ parent ---
+[INFO] Not executing Javadoc as the project is not a Java classpath-capable package
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ parent ---
+[INFO] CycloneDX: Resolving Aggregated Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 158 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/target/parent-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as parent-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ parent ---
+[INFO] Checked 23 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ parent ---
+[INFO] Signer 'gpg' is signing 2 files with key default
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ parent ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/parent/0.17.1-SNAPSHOT/parent-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/target/parent-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/parent/0.17.1-SNAPSHOT/parent-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/target/parent-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/parent/0.17.1-SNAPSHOT/parent-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/target/parent-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/parent/0.17.1-SNAPSHOT/parent-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] --------------< io.telicent.smart-caches.storage:common >---------------
+[INFO] Building Telicent Smart Caches - Storage - Common Utilities 0.17.1-SNAPSHOT [2/13]
+[INFO]   from common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ common ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/common/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ common ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ common ---
+[INFO] Checking licenses...
+[INFO] License check: 30 file(s) checked (OK: 30, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ common ---
+[INFO] Checking licenses...
+[INFO] License check: 30 file(s) checked (OK: 30, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ common ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ common ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ common ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/common/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ common ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ common ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ common ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ common ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/common/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ common ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ common ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ common >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ common ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ common ---
+[INFO] Checking licenses...
+[INFO] License check: 30 file(s) checked (OK: 30, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ common ---
+[INFO] Checking licenses...
+[INFO] License check: 30 file(s) checked (OK: 30, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ common ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ common <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ common ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ common >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ common ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ common ---
+[INFO] Checking licenses...
+[INFO] License check: 30 file(s) checked (OK: 30, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ common ---
+[INFO] Checking licenses...
+[INFO] License check: 30 file(s) checked (OK: 30, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ common ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ common <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ common ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ common ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ common ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 7 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as common-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ common ---
+[INFO] Checked 31 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ common ---
+[INFO] Signer 'gpg' is signing 7 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ common ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ common ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ common ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-tests.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-tests.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-test-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-tests.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-tests.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-test-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-test-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/common/target/common-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/common/0.17.1-SNAPSHOT/common-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] -------------< io.telicent.smart-caches.storage:hibernate >-------------
+[INFO] Building Telicent Smart Caches - Storage - Hibernate Store 0.17.1-SNAPSHOT [3/13]
+[INFO]   from hibernate/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ hibernate ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 34 file(s) checked (OK: 34, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 34 file(s) checked (OK: 34, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ hibernate ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ hibernate ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ hibernate ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ hibernate ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hibernate ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ hibernate ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 21 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ hibernate ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ hibernate ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ hibernate ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ hibernate >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 34 file(s) checked (OK: 34, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 34 file(s) checked (OK: 34, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ hibernate ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ hibernate <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ hibernate >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 34 file(s) checked (OK: 34, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 34 file(s) checked (OK: 34, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ hibernate ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ hibernate <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ hibernate ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ hibernate ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 46 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as hibernate-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ hibernate ---
+[INFO] Checked 35 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ hibernate ---
+[INFO] Signer 'gpg' is signing 5 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ hibernate ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ hibernate ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- dependency:3.11.0:analyze-only (analyze) @ hibernate ---
+[INFO] No dependency problems found
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ hibernate ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/hibernate/target/hibernate-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/hibernate/0.17.1-SNAPSHOT/hibernate-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] --------------< io.telicent.smart-caches.storage:mongodb >--------------
+[INFO] Building Telicent Smart Caches - Storage - MongoDB Store 0.17.1-SNAPSHOT [4/13]
+[INFO]   from mongodb/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ mongodb ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ mongodb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 18 file(s) checked (OK: 18, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 18 file(s) checked (OK: 18, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ mongodb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ mongodb ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ mongodb ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ mongodb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ mongodb ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ mongodb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ mongodb ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ mongodb ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ mongodb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ mongodb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 18 file(s) checked (OK: 18, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 18 file(s) checked (OK: 18, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ mongodb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ mongodb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ mongodb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ mongodb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 18 file(s) checked (OK: 18, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 18 file(s) checked (OK: 18, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ mongodb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ mongodb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ mongodb ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 21 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as mongodb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ mongodb ---
+[INFO] Checked 19 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ mongodb ---
+[INFO] Signer 'gpg' is signing 7 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ mongodb ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ mongodb ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ mongodb ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-tests.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-tests.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-test-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-tests.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-tests.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-test-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-test-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/mongodb/target/mongodb-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/mongodb/0.17.1-SNAPSHOT/mongodb-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] -----------< io.telicent.smart-caches.storage:label-stores >------------
+[INFO] Building Telicent Smart Caches - Storage - Label Stores - Parent 0.17.1-SNAPSHOT [5/13]
+[INFO]   from label-stores/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ label-stores ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-stores ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-stores ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-stores ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ label-stores ---
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ label-stores ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ label-stores >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-stores ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-stores ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-stores ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ label-stores <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ label-stores ---
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ label-stores >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-stores ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-stores ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-stores ---
+[INFO] Checking licenses...
+[INFO] License check: 0 file(s) checked (OK: 0, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ label-stores <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ label-stores ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ label-stores ---
+[INFO] Not executing Javadoc as the project is not a Java classpath-capable package
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ label-stores ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 8 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/target/label-stores-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as label-stores-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ label-stores ---
+[INFO] Checked 1 file
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ label-stores ---
+[INFO] Signer 'gpg' is signing 2 files with key default
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ label-stores ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-stores/0.17.1-SNAPSHOT/label-stores-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/target/label-stores-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-stores/0.17.1-SNAPSHOT/label-stores-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/target/label-stores-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-stores/0.17.1-SNAPSHOT/label-stores-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/target/label-stores-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-stores/0.17.1-SNAPSHOT/label-stores-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] -------< io.telicent.smart-caches.storage:label-store-hibernate >-------
+[INFO] Building Telicent Smart Caches - Storage - Label Stores - Hibernate 0.17.1-SNAPSHOT [6/13]
+[INFO]   from label-stores/label-store-hibernate/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ label-store-hibernate ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 11 file(s) checked (OK: 11, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 11 file(s) checked (OK: 11, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ label-store-hibernate ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ label-store-hibernate ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ label-store-hibernate ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ label-store-hibernate ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ label-store-hibernate ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ label-store-hibernate ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ label-store-hibernate ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ label-store-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ label-store-hibernate ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ label-store-hibernate >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 11 file(s) checked (OK: 11, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 11 file(s) checked (OK: 11, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ label-store-hibernate <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ label-store-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ label-store-hibernate >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 11 file(s) checked (OK: 11, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 11 file(s) checked (OK: 11, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ label-store-hibernate <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ label-store-hibernate ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ label-store-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ label-store-hibernate ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 47 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as label-store-hibernate-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ label-store-hibernate ---
+[INFO] Checked 12 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ label-store-hibernate ---
+[INFO] Signer 'gpg' is signing 5 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ label-store-hibernate ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ label-store-hibernate ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ label-store-hibernate ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-hibernate/target/label-store-hibernate-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-hibernate/0.17.1-SNAPSHOT/label-store-hibernate-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] --------< io.telicent.smart-caches.storage:label-store-mongodb >--------
+[INFO] Building Telicent Smart Caches - Storage - Label Stores - MongoDB 0.17.1-SNAPSHOT [7/13]
+[INFO]   from label-stores/label-store-mongodb/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ label-store-mongodb ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-mongodb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 5 file(s) checked (OK: 5, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 5 file(s) checked (OK: 5, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-mongodb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ label-store-mongodb ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ label-store-mongodb ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ label-store-mongodb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ label-store-mongodb ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ label-store-mongodb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ label-store-mongodb ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ label-store-mongodb ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ label-store-mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ label-store-mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ label-store-mongodb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-mongodb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 5 file(s) checked (OK: 5, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 5 file(s) checked (OK: 5, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-mongodb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ label-store-mongodb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ label-store-mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ label-store-mongodb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-mongodb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 5 file(s) checked (OK: 5, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-mongodb ---
+[INFO] Checking licenses...
+[INFO] License check: 5 file(s) checked (OK: 5, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-mongodb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ label-store-mongodb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ label-store-mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ label-store-mongodb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ label-store-mongodb ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 22 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as label-store-mongodb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ label-store-mongodb ---
+[INFO] Checked 6 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ label-store-mongodb ---
+[INFO] Signer 'gpg' is signing 7 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ label-store-mongodb ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ label-store-mongodb ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ label-store-mongodb ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-tests.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-tests.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-test-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-tests.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-tests.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-test-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-test-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-mongodb/target/label-store-mongodb-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-mongodb/0.17.1-SNAPSHOT/label-store-mongodb-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] --------------< io.telicent.smart-caches.storage:rocksdb >--------------
+[INFO] Building Telicent Smart Caches - Storage - RocksDB Store 0.17.1-SNAPSHOT [8/13]
+[INFO]   from rocksdb/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ rocksdb ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ rocksdb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 44 file(s) checked (OK: 44, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 44 file(s) checked (OK: 44, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ rocksdb ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ rocksdb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ rocksdb ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rocksdb ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ rocksdb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rocksdb ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ rocksdb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 32 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ rocksdb ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ rocksdb ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ rocksdb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ rocksdb ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ rocksdb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ rocksdb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 44 file(s) checked (OK: 44, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 44 file(s) checked (OK: 44, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ rocksdb ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ rocksdb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ rocksdb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ rocksdb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ rocksdb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ rocksdb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 44 file(s) checked (OK: 44, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 44 file(s) checked (OK: 44, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ rocksdb ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ rocksdb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ rocksdb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ rocksdb ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ rocksdb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ rocksdb ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 16 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as rocksdb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ rocksdb ---
+[INFO] Checked 45 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ rocksdb ---
+[INFO] Signer 'gpg' is signing 5 files with key default
+[INFO] 
+[INFO] --- dependency:3.11.0:analyze-only (analyze) @ rocksdb ---
+[INFO] No dependency problems found
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ rocksdb ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ rocksdb ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ rocksdb ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rocksdb/target/rocksdb-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rocksdb/0.17.1-SNAPSHOT/rocksdb-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] --------< io.telicent.smart-caches.storage:label-store-rocksdb >--------
+[INFO] Building Telicent Smart Caches - Storage - Label Stores - RocksDB 0.17.1-SNAPSHOT [9/13]
+[INFO]   from label-stores/label-store-rocksdb/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ label-store-rocksdb ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-rocksdb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-rocksdb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ label-store-rocksdb ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ label-store-rocksdb ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ label-store-rocksdb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ label-store-rocksdb ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ label-store-rocksdb ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ label-store-rocksdb ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ label-store-rocksdb ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ label-store-rocksdb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ label-store-rocksdb ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ label-store-rocksdb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-rocksdb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-rocksdb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ label-store-rocksdb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ label-store-rocksdb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ label-store-rocksdb >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-rocksdb ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-rocksdb ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-rocksdb ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ label-store-rocksdb <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ label-store-rocksdb ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ label-store-rocksdb ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ label-store-rocksdb ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 17 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as label-store-rocksdb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ label-store-rocksdb ---
+[INFO] Checked 5 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ label-store-rocksdb ---
+[INFO] Signer 'gpg' is signing 5 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ label-store-rocksdb ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ label-store-rocksdb ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ label-store-rocksdb ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-rocksdb/target/label-store-rocksdb-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-rocksdb/0.17.1-SNAPSHOT/label-store-rocksdb-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] ------< io.telicent.smart-caches.storage:label-store-alternates >-------
+[INFO] Building Telicent Smart Caches - Storage - Label Stores - Alternates 0.17.1-SNAPSHOT [10/13]
+[INFO]   from label-stores/label-store-alternates/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ label-store-alternates ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-alternates ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-alternates ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-alternates ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-alternates ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ label-store-alternates ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ label-store-alternates ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ label-store-alternates ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ label-store-alternates ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ label-store-alternates ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ label-store-alternates ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ label-store-alternates ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ label-store-alternates ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ label-store-alternates ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ label-store-alternates >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-alternates ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-alternates ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-alternates ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-alternates ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ label-store-alternates <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ label-store-alternates ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ label-store-alternates >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-alternates ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-alternates ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-alternates ---
+[INFO] Checking licenses...
+[INFO] License check: 4 file(s) checked (OK: 4, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-alternates ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ label-store-alternates <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ label-store-alternates ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ label-store-alternates ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ label-store-alternates ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 47 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as label-store-alternates-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ label-store-alternates ---
+[INFO] Checked 5 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ label-store-alternates ---
+[INFO] Signer 'gpg' is signing 5 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ label-store-alternates ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ label-store-alternates ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ label-store-alternates ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-alternates/target/label-store-alternates-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-alternates/0.17.1-SNAPSHOT/label-store-alternates-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] ------< io.telicent.smart-caches.storage:label-store-benchmarks >-------
+[INFO] Building Telicent Smart Caches - Storage - Label Stores - JMH Benchmarks 0.17.1-SNAPSHOT [11/13]
+[INFO]   from label-stores/label-store-benchmarks/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ label-store-benchmarks ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-benchmarks ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-benchmarks ---
+[INFO] Checking licenses...
+[INFO] License check: 26 file(s) checked (OK: 26, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-benchmarks ---
+[INFO] Checking licenses...
+[INFO] License check: 26 file(s) checked (OK: 26, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-benchmarks ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ label-store-benchmarks ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ label-store-benchmarks ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ label-store-benchmarks ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ label-store-benchmarks ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ label-store-benchmarks ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ label-store-benchmarks ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ label-store-benchmarks ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ label-store-benchmarks ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ label-store-benchmarks >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-benchmarks ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-benchmarks ---
+[INFO] Checking licenses...
+[INFO] License check: 26 file(s) checked (OK: 26, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-benchmarks ---
+[INFO] Checking licenses...
+[INFO] License check: 26 file(s) checked (OK: 26, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-benchmarks ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ label-store-benchmarks <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ label-store-benchmarks ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ label-store-benchmarks >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ label-store-benchmarks ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ label-store-benchmarks ---
+[INFO] Checking licenses...
+[INFO] License check: 26 file(s) checked (OK: 26, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ label-store-benchmarks ---
+[INFO] Checking licenses...
+[INFO] License check: 26 file(s) checked (OK: 26, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ label-store-benchmarks ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ label-store-benchmarks <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ label-store-benchmarks ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ label-store-benchmarks ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ label-store-benchmarks ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 124 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as label-store-benchmarks-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- shade:3.6.2:shade (default) @ label-store-benchmarks ---
+[INFO] Dependency-reduced POM written at: /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/dependency-reduced-pom.xml
+[INFO] Attaching shaded artifact.
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ label-store-benchmarks ---
+[INFO] Checked 27 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ label-store-benchmarks ---
+[INFO] Signer 'gpg' is signing 6 files with key default
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ label-store-benchmarks ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/dependency-reduced-pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/benchmarks.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-shaded.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/label-store-benchmarks-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/label-stores/label-store-benchmarks/target/benchmarks.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/label-store-benchmarks/0.17.1-SNAPSHOT/label-store-benchmarks-0.17.1-SNAPSHOT-shaded.jar.asc
+[INFO] 
+[INFO] ---< io.telicent.smart-caches.storage:distribution-state-hibernate >----
+[INFO] Building Telicent Smart Caches - Storage - Distribution Lifecycle State Store - Hibernate 0.17.1-SNAPSHOT [12/13]
+[INFO]   from distribution-state-hibernate/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ distribution-state-hibernate ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ distribution-state-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 21 file(s) checked (OK: 21, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ distribution-state-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 21 file(s) checked (OK: 21, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ distribution-state-hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ distribution-state-hibernate ---
+[INFO] Copying 8 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ distribution-state-hibernate ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ distribution-state-hibernate ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ distribution-state-hibernate ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ distribution-state-hibernate ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ distribution-state-hibernate ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ distribution-state-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ distribution-state-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ distribution-state-hibernate >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ distribution-state-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 21 file(s) checked (OK: 21, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ distribution-state-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 21 file(s) checked (OK: 21, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ distribution-state-hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ distribution-state-hibernate <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ distribution-state-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ distribution-state-hibernate >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ distribution-state-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 21 file(s) checked (OK: 21, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ distribution-state-hibernate ---
+[INFO] Checking licenses...
+[INFO] License check: 21 file(s) checked (OK: 21, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (properties) @ distribution-state-hibernate ---
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ distribution-state-hibernate ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ distribution-state-hibernate <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ distribution-state-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ distribution-state-hibernate ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ distribution-state-hibernate ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 83 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as distribution-state-hibernate-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ distribution-state-hibernate ---
+[INFO] Checked 22 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ distribution-state-hibernate ---
+[INFO] Signer 'gpg' is signing 7 files with key default
+[INFO] 
+[INFO] --- dependency:3.11.0:analyze-only (analyze) @ distribution-state-hibernate ---
+[WARNING] Used undeclared dependencies found:
+[WARNING]    org.slf4j:slf4j-api:jar:2.0.20:compile
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ distribution-state-hibernate ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ distribution-state-hibernate ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ distribution-state-hibernate ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-tests.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-tests.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-test-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-test-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-tests.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-tests.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-test-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-test-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/distribution-state-hibernate/target/distribution-state-hibernate-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/distribution-state-hibernate/0.17.1-SNAPSHOT/distribution-state-hibernate-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] 
+[INFO] ----------------< io.telicent.smart-caches.storage:rdf >----------------
+[INFO] Building Telicent Smart Caches - Storage - RDF 0.17.1-SNAPSHOT   [13/13]
+[INFO]   from rdf/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ rdf ---
+[INFO] Deleting /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ rdf ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ rdf ---
+[INFO] Checking licenses...
+[INFO] License check: 3 file(s) checked (OK: 3, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ rdf ---
+[INFO] Checking licenses...
+[INFO] License check: 3 file(s) checked (OK: 3, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ rdf ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] --- buildnumber:3.4.0:create-metadata (default) @ rdf ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rdf ---
+[INFO] skip non existing resourceDirectory /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/src/main/resources
+[INFO] Copying 1 resource from target/generated/build-metadata to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ rdf ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rdf ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ rdf ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ rdf ---
+[INFO] argLine set to -javaagent:/Users/paulgallagher/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ rdf ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ rdf ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (create-test-jar) @ rdf ---
+[INFO] Skipping packaging of the test-jar
+[INFO] 
+[INFO] >>> source:3.4.0:jar (attach-sources) > generate-sources @ rdf >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ rdf ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ rdf ---
+[INFO] Checking licenses...
+[INFO] License check: 3 file(s) checked (OK: 3, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ rdf ---
+[INFO] Checking licenses...
+[INFO] License check: 3 file(s) checked (OK: 3, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ rdf ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:jar (attach-sources) < generate-sources @ rdf <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:jar (attach-sources) @ rdf ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] >>> source:3.4.0:test-jar (attach-test-sources) > generate-sources @ rdf >>>
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-versions) @ rdf ---
+[INFO] 
+[INFO] --- license:5.1.2:check (check-licenses) @ rdf ---
+[INFO] Checking licenses...
+[INFO] License check: 3 file(s) checked (OK: 3, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- license:5.1.2:check (default) @ rdf ---
+[INFO] Checking licenses...
+[INFO] License check: 3 file(s) checked (OK: 3, Missing: 0, Unknown: 0)
+[INFO] 
+[INFO] --- lombok:1.18.20.0:delombok (default) @ rdf ---
+[INFO] Delombok complete.
+[INFO] 
+[INFO] <<< source:3.4.0:test-jar (attach-test-sources) < generate-sources @ rdf <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.4.0:test-jar (attach-test-sources) @ rdf ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- javadoc:3.12.0:jar (default) @ rdf ---
+[INFO] Building jar: /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (build-sbom-cyclonedx) @ rdf ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 26 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-bom.json
+[INFO]            attaching as rdf-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] 
+[INFO] --- editorconfig:0.2.0:check (check) @ rdf ---
+[INFO] Checked 4 files
+[INFO] 
+[INFO] --- gpg:3.2.8:sign (default) @ rdf ---
+[INFO] Signer 'gpg' is signing 5 files with key default
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ rdf ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (require-test-coverage) @ rdf ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ rdf ---
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/pom.xml to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT.pom
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-sources.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT-sources.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-javadoc.jar to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT-javadoc.jar
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-bom.json to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT-cyclonedx.json
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT.pom.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT.pom.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-sources.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT-sources.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-javadoc.jar.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT-javadoc.jar.asc
+[INFO] Installing /Users/paulgallagher/PR/smart-cache-storage-pr/rdf/target/rdf-0.17.1-SNAPSHOT-bom.json.asc to /Users/paulgallagher/.m2/repository/io/telicent/smart-caches/storage/rdf/0.17.1-SNAPSHOT/rdf-0.17.1-SNAPSHOT-cyclonedx.json.asc
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Telicent Smart Caches - Storage - Parent 0.17.1-SNAPSHOT:
+[INFO] 
+[INFO] Telicent Smart Caches - Storage - Parent ........... SUCCESS [ 10.619 s]
+[INFO] Telicent Smart Caches - Storage - Common Utilities . SUCCESS [  6.369 s]
+[INFO] Telicent Smart Caches - Storage - Hibernate Store .. SUCCESS [  6.919 s]
+[INFO] Telicent Smart Caches - Storage - MongoDB Store .... SUCCESS [  5.313 s]
+[INFO] Telicent Smart Caches - Storage - Label Stores - Parent SUCCESS [  1.047 s]
+[INFO] Telicent Smart Caches - Storage - Label Stores - Hibernate SUCCESS [  4.386 s]
+[INFO] Telicent Smart Caches - Storage - Label Stores - MongoDB SUCCESS [  4.632 s]
+[INFO] Telicent Smart Caches - Storage - RocksDB Store .... SUCCESS [  6.322 s]
+[INFO] Telicent Smart Caches - Storage - Label Stores - RocksDB SUCCESS [  4.358 s]
+[INFO] Telicent Smart Caches - Storage - Label Stores - Alternates SUCCESS [  4.030 s]
+[INFO] Telicent Smart Caches - Storage - Label Stores - JMH Benchmarks SUCCESS [ 25.559 s]
+[INFO] Telicent Smart Caches - Storage - Distribution Lifecycle State Store - Hibernate SUCCESS [  6.173 s]
+[INFO] Telicent Smart Caches - Storage - RDF .............. SUCCESS [  3.056 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:29 min
+[INFO] Finished at: 2026-12-18T17:01:31Z
+[INFO] ------------------------------------------------------------------------
