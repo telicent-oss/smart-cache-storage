@@ -95,6 +95,11 @@
         <dependency.postgres>42.7.15</dependency.postgres>
         <dependency.rocksdb>11.14.0</dependency.rocksdb>
         <dependency.smart-caches>1.12.3</dependency.smart-caches>
+        <!--
+        Set to true only in modules that are never consumed as a library (e.g. runnable benchmarks), see the
+        no-logback-config-in-main enforcer execution below
+        -->
+        <logback.config.allowed>false</logback.config.allowed>
     </properties>
 
     <dependencyManagement>
@@ -297,6 +302,39 @@
                         <goals>
                             <goal>check</goal>
                         </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--
+            Library jars must never ship a Logback configuration. Logback picks up logback-test.xml (or logback.xml)
+            from anywhere on the classpath, so one packaged in a dependency silently overrides the consuming
+            application's own logging configuration, e.g. turning Smart Cache Graph's logging off entirely.
+            Logback configuration for tests belongs in src/test/resources.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>no-logback-config-in-main</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${logback.config.allowed}</skip>
+                            <rules>
+                                <requireFilesDontExist>
+                                    <message>Logback configuration must not be packaged into library jars, move it to src/test/resources</message>
+                                    <files>
+                                        <file>${project.basedir}/src/main/resources/logback.xml</file>
+                                        <file>${project.basedir}/src/main/resources/logback-test.xml</file>
+                                        <file>${project.basedir}/src/main/resources/logback.groovy</file>
+                                        <file>${project.basedir}/src/main/resources/logback-test.groovy</file>
+                                    </files>
+                                </requireFilesDontExist>
+                            </rules>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
